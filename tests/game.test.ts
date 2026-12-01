@@ -56,7 +56,9 @@ describe("loadGame", () => {
       });
       expect(game.sample).toBe(false);
     }
-  });
+    // About 3 s alone (45 games, 1,224 squares a turn); give it room when
+    // other test files run beside it on a busy machine.
+  }, 15_000);
 
   it("gives the first game for an unknown id", async () => {
     const game = await loadGame("../etc");
