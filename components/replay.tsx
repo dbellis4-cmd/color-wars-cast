@@ -1,9 +1,11 @@
 import { Watch } from "@/components/watch";
 import { isAiConfigured } from "@/lib/ai/call";
 import { loadGame } from "@/lib/cast/game";
-import { resultText, summarize } from "@/lib/cast/summary";
 
-/** Loads the game on the server and hands it to the page. */
+/**
+ * Loads the game on the server and hands it to the page. The header gives
+ * no result: the replay would spoil itself. Watch shows it at the end.
+ */
 export async function Replay({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const game = await loadGame(id);
@@ -18,7 +20,7 @@ export async function Replay({ params }: { params: Promise<{ id: string }> }) {
           <span className="text-blue-team-soft">{game.blue}</span>
         </h1>
         <p className="text-sm text-muted-foreground">
-          {resultText(summarize(game))} · {game.turns.length} turns
+          {game.turns.length} turns
           {game.sample &&
             " · That game was not found, so this is the first game."}
         </p>

@@ -5,6 +5,7 @@ import { LiveCommentator } from "@/components/live-commentator";
 import { Player, type PlayerState } from "@/components/player";
 import { SetupRequired } from "@/components/setup-required";
 import { momentIndexes } from "@/lib/cast/events";
+import { resultText, summarize } from "@/lib/cast/summary";
 import type { Game } from "@/lib/cast/types";
 
 type Props = { game: Game; aiConfigured: boolean };
@@ -39,6 +40,12 @@ export function Watch({ game, aiConfigured }: Props) {
         ready={ready}
       />
       <div className="flex flex-col gap-3">
+        {/* The official result, only once the replay reaches the last turn. */}
+        {state.ended && (
+          <p className="text-sm font-semibold" data-testid="final-result">
+            Final: {resultText(summarize(game))}
+          </p>
+        )}
         {aiConfigured ? (
           <LiveCommentator
             game={game}
